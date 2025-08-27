@@ -1,0 +1,13 @@
+---
+- name: Validar Avaliação Prática Debian
+  hosts: all
+  become: true
+  roles:
+    - usuarios
+    - pacotes
+    - rede
+    - ssh
+    - arquivos
+    - grupos
+    - permissao
+    - relatorio

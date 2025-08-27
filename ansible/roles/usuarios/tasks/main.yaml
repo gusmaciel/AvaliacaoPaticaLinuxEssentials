@@ -1,0 +1,17 @@
+---
+- name: Verificar se usuário aluno existe
+  ansible.builtin.getent:
+    database: passwd
+    key: aluno
+  register: aluno_check
+
+- set_fact:
+    usuario_aluno: "{{ aluno_check.found }}"
+
+- name: Verificar se aluno tem privilégios sudo
+  command: id -nG aluno
+  register: sudo_check
+  changed_when: false
+
+- set_fact:
+    aluno_sudo: "{{ 'sudo' in sudo_check.stdout.split() }}"

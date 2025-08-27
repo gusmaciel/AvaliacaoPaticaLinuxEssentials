@@ -1,0 +1,12 @@
+---
+- name: Verificar se joao e maria estão no grupo rede
+  command: id -nG {{ item }}
+  register: user_groups
+  loop:
+    - joao
+    - maria
+  changed_when: false
+
+- set_fact:
+    joao_grupo_rede: "{{ 'rede' in user_groups.results[0].stdout.split() }}"
+    maria_grupo_rede: "{{ 'rede' in user_groups.results[1].stdout.split() }}"

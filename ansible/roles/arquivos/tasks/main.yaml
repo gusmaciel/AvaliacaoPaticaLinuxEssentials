@@ -1,0 +1,24 @@
+---
+- name: Verificar diretório projeto
+  stat:
+    path: /home/aluno/projeto
+  register: projeto_dir_stat
+
+- set_fact:
+    projeto_dir: "{{ projeto_dir_stat.stat.exists }}"
+
+- name: Verificar arquivo documento.txt
+  stat:
+    path: /home/aluno/projeto/documento.txt
+  register: documento_stat
+
+- set_fact:
+    documento_txt: "{{ documento_stat.stat.exists }}"
+
+- name: Verificar arquivo log.txt removido
+  stat:
+    path: /home/aluno/projeto/log.txt
+  register: log_stat
+
+- set_fact:
+    log_txt_removido: "{{ not log_stat.stat.exists }}"

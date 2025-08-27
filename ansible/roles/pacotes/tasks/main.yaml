@@ -1,0 +1,7 @@
+---
+- name: Obter lista de pacotes instalados
+  package_facts:
+    manager: auto
+
+- set_fact:
+    pacotes: "{{ ('sudo' in ansible_facts.packages) and ('nano' in ansible_facts.packages) and ('openssh-server' in ansible_facts.packages) }}"

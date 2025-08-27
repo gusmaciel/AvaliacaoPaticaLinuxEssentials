@@ -1,0 +1,6 @@
+---
+- name: Verificar se SSH está ativo
+  service_facts:
+
+- set_fact:
+    ssh_ativo: "{{ ansible_facts.services['ssh.service'].state == 'running' }}"

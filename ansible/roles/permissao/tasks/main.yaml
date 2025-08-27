@@ -1,0 +1,14 @@
+---
+- name: Verificar diretório privado
+  stat:
+    path: /home/aluno/projeto/privado
+  register: privado_stat
+
+- name: Verificar notas.txt
+  stat:
+    path: /home/aluno/projeto/privado/notas.txt
+  register: notas_stat
+
+- set_fact:
+    privado_dir: "{{ privado_stat.stat.exists and privado_stat.stat.mode|int(base=8) == 770 }}"
+    notas_txt: "{{ notas_stat.stat.exists and notas_stat.stat.mode|int(base=8) == 400 }}"

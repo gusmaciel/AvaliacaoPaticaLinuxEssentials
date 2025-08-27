@@ -1,0 +1,39 @@
+---
+- name: Criar relatório HTML
+  copy:
+    dest: /tmp/relatorio_validacao.html
+    content: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Relatório de Validação da Avaliação</title>
+        <style>
+          body { font-family: Arial, sans-serif; margin: 20px; }
+          h1 { color: #2F4F4F; }
+          table { border-collapse: collapse; width: 100%; }
+          th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+          th { background-color: #f2f2f2; }
+          .ok { color: green; font-weight: bold; }
+          .fail { color: red; font-weight: bold; }
+        </style>
+      </head>
+      <body>
+        <h1>Relatório de Validação da Avaliação</h1>
+        <table>
+          <tr><th>Item</th><th>Status</th></tr>
+          <tr><td>Usuário aluno existe</td><td class="{{ 'ok' if usuario_aluno else 'fail' }}">{{ usuario_aluno }}</td></tr>
+          <tr><td>Aluno com sudo</td><td class="{{ 'ok' if aluno_sudo else 'fail' }}">{{ aluno_sudo }}</td></tr>
+          <tr><td>Pacotes essenciais instalados</td><td class="{{ 'ok' if pacotes else 'fail' }}">{{ pacotes }}</td></tr>
+          <tr><td>Conectividade com internet</td><td class="{{ 'ok' if internet else 'fail' }}">{{ internet }}</td></tr>
+          <tr><td>SSH ativo</td><td class="{{ 'ok' if ssh_ativo else 'fail' }}">{{ ssh_ativo }}</td></tr>
+          <tr><td>Diretório projeto criado</td><td class="{{ 'ok' if projeto_dir else 'fail' }}">{{ projeto_dir }}</td></tr>
+          <tr><td>Arquivo documento.txt criado</td><td class="{{ 'ok' if documento_txt else 'fail' }}">{{ documento_txt }}</td></tr>
+          <tr><td>Arquivo log.txt removido</td><td class="{{ 'ok' if log_txt_removido else 'fail' }}">{{ log_txt_removido }}</td></tr>
+          <tr><td>João no grupo rede</td><td class="{{ 'ok' if joao_grupo_rede else 'fail' }}">{{ joao_grupo_rede }}</td></tr>
+          <tr><td>Maria no grupo rede</td><td class="{{ 'ok' if maria_grupo_rede else 'fail' }}">{{ maria_grupo_rede }}</td></tr>
+          <tr><td>Diretório privado configurado corretamente</td><td class="{{ 'ok' if privado_dir else 'fail' }}">{{ privado_dir }}</td></tr>
+          <tr><td>Arquivo notas.txt configurado corretamente</td><td class="{{ 'ok' if notas_txt else 'fail' }}">{{ notas_txt }}</td></tr>
+        </table>
+      </body>
+      </html>

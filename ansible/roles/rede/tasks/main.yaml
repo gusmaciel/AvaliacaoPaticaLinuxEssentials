@@ -1,0 +1,9 @@
+---
+- name: Testar conectividade com internet
+  command: ping -c 2 8.8.8.8
+  register: ping_internet
+  ignore_errors: yes
+  changed_when: false
+
+- set_fact:
+    internet: "{{ ping_internet.rc == 0 }}"
